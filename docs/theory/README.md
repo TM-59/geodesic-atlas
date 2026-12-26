@@ -42,6 +42,7 @@ The closed forms are written out again in `tests/test_surface.c`, independently 
 | `test_torus_curvature` | $K$ against $\cos v / (r(R + r\cos v))$ for $(R, r) = (2, 1)$ and $(3, 0.5)$, $v = k\pi/6$, $u = 0$ and $u = 1.1$, error divided by the largest $\lvert K \rvert = 1/(r(R - r))$; $K$ at $v = 0$ and $v = \pi$ against $1/(r(R + r))$ and $-1/(r(R - r))$; the sign of $K$ on each half | $1 \times 10^{-6}$; $1 \times 10^{-6}$ (relative); exact |
 | `test_saddle_curvature` | $K$ against $-1/(1 + x^2 + y^2)^2$ on a $6 \times 6$ grid of $x, y \in [-2, 1.5]$ | $1 \times 10^{-6}$ (relative) |
 | `test_curvature_does_not_depend_on_parametrization` | hemisphere graph $K$ against $1/R^2$ for $u^2 + v^2 \le R^2/2$; polar saddle $K$ at $(\rho, \theta)$ against graph saddle $K$ at $(\rho\cos\theta, \rho\sin\theta)$ for $\rho = 0.3, 1, 2$; $G$ of the two saddles differs by more than 0.1 | $1 \times 10^{-6}$ (relative); exact |
+| `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
 
