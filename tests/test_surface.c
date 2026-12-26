@@ -15,10 +15,20 @@ static double pi(void)
     return acos(-1.0);
 }
 
-/* The larger of m and d, and NaN when d is NaN (fmax would drop it and let a NaN pass). */
+/* The larger of m and d, and NaN when either is NaN (fmax would drop it and let a NaN pass). */
 static double worse(double m, double d)
 {
-    return d <= m ? m : d;
+    return (isnan(m) || isnan(d)) ? NAN : (d <= m ? m : d);
+}
+
+/* worse keeps a NaN held in either argument, so an error seeded with NaN for a refused call stays
+ * NaN after finite values are folded in. */
+static void test_worse_keeps_nan(void)
+{
+    CHECK(isnan(worse(NAN, 1.0)));
+    CHECK(isnan(worse(1.0, NAN)));
+    CHECK(worse(1.0, 2.0) == 2.0);
+    CHECK(worse(2.0, 1.0) == 2.0);
 }
 
 static double rel(double got, double want)
@@ -162,5 +172,6 @@ int main(void)
     RUN(test_torus_curvature);
     RUN(test_saddle_curvature);
     RUN(test_curvature_does_not_depend_on_parametrization);
+    RUN(test_worse_keeps_nan);
     CHECK_DONE();
 }
