@@ -1,0 +1,52 @@
+# Theory handbook
+
+Why the program is correct, from the repository alone: every theorem the code relies on, each stated in Markdown **with a figure**, its assumptions, a proof outline or a reference, the place in the code that implements it, and the test that checks it numerically within a stated tolerance.
+
+- Conventions: a surface is a smooth map $r(u, v)$ into $\mathbb{R}^3$ with $r_u \times r_v \ne 0$; subscripts are partial derivatives. The first fundamental form is $E = r_u \cdot r_u$, $F = r_u \cdot r_v$, $G = r_v \cdot r_v$, the unit normal is $n = r_u \times r_v / \lvert r_u \times r_v \rvert$ and the second fundamental form is $L = r_{uu} \cdot n$, $M = r_{uv} \cdot n$, $N = r_{vv} \cdot n$.
+- Derivatives are central differences with step $h$; unless a check says otherwise $h = 10^{-4}$.
+- Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
+- `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
+
+## Pages
+
+1. [Gaussian curvature of surfaces](01-gaussian-curvature.md) — the formula from the two fundamental forms, the sphere, the torus, the saddle and the independence of the parametrization
+
+## How the pieces depend on each other
+
+```mermaid
+flowchart TD
+    S01["S01 K = (LN - M^2)/(EG - F^2); the sphere has K = 1/R^2"] --> S02["S02 torus: K = cos v / (r (R + r cos v))"]
+    S01 --> S03["S03 saddle z = xy: K = -1/(1 + x^2 + y^2)^2"]
+    S01 --> S04["S04 K does not depend on the parametrization"]
+    S03 --> S04
+```
+
+## Coverage: statement → page → figure → code → test
+
+| ID | Statement | Page | Figure | Code | Test |
+|---|---|---|---|---|---|
+| S01 | The Gaussian curvature is $K = (LN - M^2)/(EG - F^2)$; on the sphere of radius $R$ it is $K = 1/R^2$ at every point; central differences of step $h$ give it with an error of order $h^2$ | [1](01-gaussian-curvature.md) | `figures/sphere.svg`, `figures/step-order.svg` | `src/surface.c#curvature_from_forms`, `src/surface.c#fundamental_forms`, `src/surface.c#gaussian_curvature`, `src/surface.c#sphere`, `src/surface.c#surface_point` | `tests/test_surface.c#test_curvature_formula`, `tests/test_surface.c#test_sphere_curvature`, `tests/test_surface.c#test_central_differences_are_second_order` |
+| S02 | The torus $((R + r\cos v)\cos u, (R + r\cos v)\sin u, r\sin v)$ with $R > r > 0$ has $K = \cos v / \big(r (R + r\cos v)\big)$: positive on the outer half, negative on the inner half, zero on the top and bottom circles | [1](01-gaussian-curvature.md) | `figures/torus.svg` | `src/surface.c#torus`, `src/surface.c#gaussian_curvature` | `tests/test_surface.c#test_torus_curvature` |
+| S03 | The saddle $z = xy$ has $K = -1/(1 + x^2 + y^2)^2$, negative everywhere and $-1$ at the origin | [1](01-gaussian-curvature.md) | `figures/saddle.svg` | `src/surface.c#saddle`, `src/surface.c#gaussian_curvature` | `tests/test_surface.c#test_saddle_curvature` |
+| S04 | $K$ at a point does not depend on the parametrization: the hemisphere as a graph has $K = 1/R^2$, and the saddle in polar coordinates gives the same $K$ as the graph although the fundamental forms differ | [1](01-gaussian-curvature.md) | `figures/invariance.svg` | `src/surface.c#sphere_graph`, `src/surface.c#saddle_polar`, `src/surface.c#gaussian_curvature` | `tests/test_surface.c#test_curvature_does_not_depend_on_parametrization` |
+
+## Checks and tolerances
+
+The closed forms are written out again in `tests/test_surface.c`, independently of `src/surface.c`. Points are kept away from the places where a parametrization is singular ($r_u \times r_v = 0$): the poles of the sphere, the rim of the hemisphere graph and the origin of the polar saddle.
+
+| Test | What is compared | Tolerance |
+|---|---|---|
+| `test_curvature_formula` | `curvature_from_forms` on hand-made forms against $(LN - M^2)/(EG - F^2)$ worked out by hand | $1 \times 10^{-15}$ (relative) |
+| `test_sphere_curvature` | $E$, $F$, $G$ against $R^2\cos^2 v$, 0, $R^2$; $K$ against $1/R^2$ for $R = 1$ and $R = 2.5$ on 20 points with latitude $\lvert v \rvert \le 1.3$ | $1 \times 10^{-6}$ (relative; $F$ absolute) |
+| `test_central_differences_are_second_order` | observed order $\log_2(e_{h}/e_{h/2})$ of the error $e_h = \lvert K - 1 \rvert$ on the unit sphere at $(u, v) = (0.3, 0.4)$, $h = 0.02$ | within 1 % of 2 |
+| `test_torus_curvature` | $K$ against $\cos v / (r(R + r\cos v))$ for $(R, r) = (2, 1)$ and $(3, 0.5)$, $v = k\pi/6$, $u = 0$ and $u = 1.1$, error divided by the largest $\lvert K \rvert = 1/(r(R - r))$; $K$ at $v = 0$ and $v = \pi$ against $1/(r(R + r))$ and $-1/(r(R - r))$; the sign of $K$ on each half | $1 \times 10^{-6}$; $1 \times 10^{-6}$ (relative); exact |
+| `test_saddle_curvature` | $K$ against $-1/(1 + x^2 + y^2)^2$ on a $6 \times 6$ grid of $x, y \in [-2, 1.5]$ | $1 \times 10^{-6}$ (relative) |
+| `test_curvature_does_not_depend_on_parametrization` | hemisphere graph $K$ against $1/R^2$ for $u^2 + v^2 \le R^2/2$; polar saddle $K$ at $(\rho, \theta)$ against graph saddle $K$ at $(\rho\cos\theta, \rho\sin\theta)$ for $\rho = 0.3, 1, 2$; $G$ of the two saddles differs by more than 0.1 | $1 \times 10^{-6}$ (relative); exact |
+
+## Public functions that state no law
+
+These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
+
+| Function | What it is |
+|---|---|
+| `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
