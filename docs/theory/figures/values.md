@@ -1,0 +1,45 @@
+# Measured values
+
+Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
+
+Central differences with step h = 1e-4 unless the row says otherwise.
+
+| Figure | Point | Value |
+|---|---|---|
+| sphere | R = 1.0, v = -1.00 | K = 1.000000029731 (1 / R^2 = 1.000000000000) |
+| sphere | R = 2.5, v = -1.00 | K = 0.160000003283 (1 / R^2 = 0.160000000000) |
+| step order | h = 1.000e-01 | error = 5.015e-03 |
+| step order | h = 5.623e-02 | error = 1.583e-03 |
+| step order | h = 3.162e-02 | error = 5.001e-04 |
+| step order | h = 1.778e-02 | error = 1.581e-04 |
+| step order | h = 1.000e-02 | error = 5.000e-05 |
+| step order | h = 5.623e-03 | error = 1.581e-05 |
+| step order | h = 3.162e-03 | error = 5.000e-06 |
+| step order | h = 1.778e-03 | error = 1.581e-06 |
+| step order | h = 1.000e-03 | error = 4.999e-07 |
+| step order | h = 5.623e-04 | error = 1.572e-07 |
+| step order | h = 3.162e-04 | error = 4.904e-08 |
+| step order | h = 1.778e-04 | error = 1.225e-08 |
+| step order | h = 1.000e-04 | error = 6.126e-09 |
+| step order | h = 5.623e-05 | error = 4.186e-08 |
+| step order | h = 3.162e-05 | error = 1.174e-07 |
+| step order | h = 1.778e-05 | error = 2.138e-07 |
+| step order | h = 1.000e-05 | error = 8.940e-07 |
+| step order | h = 5.623e-06 | error = 7.347e-06 |
+| step order | h = 3.162e-06 | error = 2.442e-06 |
+| step order | h = 1.778e-06 | error = 1.225e-04 |
+| step order | h = 1.000e-06 | error = 1.660e-04 |
+| torus | R = 2.0, r = 1.0, v = 0.0000 | K = 0.333333331504 (closed form 0.333333333333) |
+| torus | R = 2.0, r = 1.0, v = 1.5708 | K = -0.000000000000 (closed form 0.000000000000) |
+| torus | R = 2.0, r = 1.0, v = 3.1416 | K = -0.999999994508 (closed form -1.000000000000) |
+| torus | R = 3.0, r = 0.5, v = 0.0000 | K = 0.571428611795 (closed form 0.571428571429) |
+| torus | R = 3.0, r = 0.5, v = 1.5708 | K = -0.000000000000 (closed form 0.000000000000) |
+| torus | R = 3.0, r = 0.5, v = 3.1416 | K = -0.800000080871 (closed form -0.800000000000) |
+| saddle | x = y = 0.0000 | K = -1.000000000000 (closed form -1.000000000000) |
+| saddle | x = y = 0.3536 | K = -0.639999999771 (closed form -0.640000000000) |
+| saddle | x = y = 0.7071 | K = -0.250000000431 (closed form -0.250000000000) |
+| saddle | x = y = 1.4142 | K = -0.040000000402 (closed form -0.040000000000) |
+| invariance | rho = 0.3, theta = 1 | K polar = -0.841679987983, K graph = -0.841679993549; G polar = 0.091403, G graph = 1.026273 |
+| invariance | rho = 1.0, theta = 1 | K polar = -0.250000000090, K graph = -0.249999999737; G polar = 1.173178, G graph = 1.291927 |
+| invariance | rho = 2.0, theta = 1 | K polar = -0.039999998228, K graph = -0.039999999958; G polar = 6.770851, G graph = 2.167706 |
+| invariance | hemisphere graph, R = 1, (u, v) = (0.4, -0.5) | K = 1.000000007030 (1 / R^2 = 1) |
