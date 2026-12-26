@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Gaussian curvature of the sphere</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-1.4</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="160.0" y1="44" x2="160.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="318.3" x2="700" y2="318.3" stroke="#e3e3e3"/>
+<text x="160.0" y="382" text-anchor="middle" fill="#444">-1</text>
+<text x="62" y="322.3" text-anchor="end" fill="#444">0.171</text>
+<line x1="250.0" y1="44" x2="250.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="272.6" x2="700" y2="272.6" stroke="#e3e3e3"/>
+<text x="250.0" y="382" text-anchor="middle" fill="#444">-0.6</text>
+<text x="62" y="276.6" text-anchor="end" fill="#444">0.343</text>
+<line x1="340.0" y1="44" x2="340.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="226.9" x2="700" y2="226.9" stroke="#e3e3e3"/>
+<text x="340.0" y="382" text-anchor="middle" fill="#444">-0.2</text>
+<text x="62" y="230.9" text-anchor="end" fill="#444">0.514</text>
+<line x1="430.0" y1="44" x2="430.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="181.1" x2="700" y2="181.1" stroke="#e3e3e3"/>
+<text x="430.0" y="382" text-anchor="middle" fill="#444">0.2</text>
+<text x="62" y="185.1" text-anchor="end" fill="#444">0.686</text>
+<line x1="520.0" y1="44" x2="520.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="135.4" x2="700" y2="135.4" stroke="#e3e3e3"/>
+<text x="520.0" y="382" text-anchor="middle" fill="#444">0.6</text>
+<text x="62" y="139.4" text-anchor="end" fill="#444">0.857</text>
+<line x1="610.0" y1="44" x2="610.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="89.7" x2="700" y2="89.7" stroke="#e3e3e3"/>
+<text x="610.0" y="382" text-anchor="middle" fill="#444">1</text>
+<text x="62" y="93.7" text-anchor="end" fill="#444">1.03</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">1.4</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">1.2</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">latitude v</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">K</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#555555" stroke-width="2" points="92.5,97.3 677.5,97.3 "/>
+<circle cx="92.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="115.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="137.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="160.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="182.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="205.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="227.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="250.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="272.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="295.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="317.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="340.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="362.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="407.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="430.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="452.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="475.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="497.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="520.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="542.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="565.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="587.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="610.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="632.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="655.0" cy="97.3" r="3.5" fill="#1f77b4"/>
+<circle cx="677.5" cy="97.3" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#999999" stroke-width="2" points="92.5,321.3 677.5,321.3 "/>
+<circle cx="92.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="115.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="137.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="160.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="182.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="205.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="227.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="250.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="272.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="295.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="317.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="340.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="362.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="407.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="430.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="452.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="475.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="497.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="520.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="542.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="565.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="587.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="610.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="632.5" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="655.0" cy="321.3" r="3.5" fill="#d62728"/>
+<circle cx="677.5" cy="321.3" r="3.5" fill="#d62728"/>
+</g>
+<rect x="470" y="48" width="224" height="80" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="476" y1="60" x2="492" y2="60" stroke="#555555" stroke-width="2"/><text x="498" y="64" fill="#222">1 / R^2, R = 1</text>
+<circle cx="484" cy="78" r="4" fill="#1f77b4"/><text x="498" y="82" fill="#222">K, R = 1</text>
+<line x1="476" y1="96" x2="492" y2="96" stroke="#999999" stroke-width="2"/><text x="498" y="100" fill="#222">1 / R^2, R = 2.5</text>
+<circle cx="484" cy="114" r="4" fill="#d62728"/><text x="498" y="118" fill="#222">K, R = 2.5</text>
+</svg>
