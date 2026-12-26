@@ -37,7 +37,7 @@ The closed forms are written out again in `tests/test_surface.c`, independently 
 | Test | What is compared | Tolerance |
 |---|---|---|
 | `test_curvature_formula` | `curvature_from_forms` on hand-made forms against $(LN - M^2)/(EG - F^2)$ worked out by hand | $1 \times 10^{-15}$ (relative) |
-| `test_sphere_curvature` | $E$, $F$, $G$ against $R^2\cos^2 v$, 0, $R^2$; $K$ against $1/R^2$ for $R = 1$ and $R = 2.5$ on 20 points with latitude $\lvert v \rvert \le 1.3$ | $1 \times 10^{-6}$ (relative; $F$ absolute) |
+| `test_sphere_curvature` | the point $r(u, v)$ against $(R\cos v\cos u, R\cos v\sin u, R\sin v)$; $E$, $F$, $G$ against $R^2\cos^2 v$, 0, $R^2$; $K$ against $1/R^2$ for $R = 1$ and $R = 2.5$ on 20 points with latitude $\lvert v \rvert \le 1.3$ | $1 \times 10^{-15}$ (relative to $R$); $1 \times 10^{-6}$ (relative; $F$ absolute); $1 \times 10^{-6}$ (relative) |
 | `test_central_differences_are_second_order` | observed order $\log_2(e_{h}/e_{h/2})$ of the error $e_h = \lvert K - 1 \rvert$ on the unit sphere at $(u, v) = (0.3, 0.4)$, $h = 0.02$ | within 1 % of 2 |
 | `test_torus_curvature` | $K$ against $\cos v / (r(R + r\cos v))$ for $(R, r) = (2, 1)$ and $(3, 0.5)$, $v = k\pi/6$, $u = 0$ and $u = 1.1$, error divided by the largest $\lvert K \rvert = 1/(r(R - r))$; $K$ at $v = 0$ and $v = \pi$ against $1/(r(R + r))$ and $-1/(r(R - r))$; the sign of $K$ on each half | $1 \times 10^{-6}$; $1 \times 10^{-6}$ (relative); exact |
 | `test_saddle_curvature` | $K$ against $-1/(1 + x^2 + y^2)^2$ on a $6 \times 6$ grid of $x, y \in [-2, 1.5]$ | $1 \times 10^{-6}$ (relative) |
