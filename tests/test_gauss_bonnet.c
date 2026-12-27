@@ -102,12 +102,15 @@ static void test_closed_surfaces(void)
 
 static void test_region_with_boundary(void)
 {
-    const double box[2][4] = {{0.2, 1.7, -0.4, 1.1}, {-1.0, 0.5, 0.3, 0.9}}; /* u0, u1, v0, v1 */
-    Surface s[3] = {sphere(2.5), torus(2, 1), saddle()};
-    double err = 0, err_inside = 0;
-    for (int i = 0; i < 3; i++) {
+    /* u0, u1, v0, v1; the last two for polar coordinates, which are singular at u = 0. */
+    const double box[4][4] = {{0.2, 1.7, -0.4, 1.1}, {-1.0, 0.5, 0.3, 0.9},
+                              {0.5, 1.5, 0.2, 1.1}, {0.4, 1.2, 0.3, 0.9}};
+    Surface s[4] = {sphere(2.5), torus(2, 1), saddle(), saddle_polar()};
+    double err = 0, err_inside = 0, straight = 0;
+    for (int i = 0; i < 4; i++) {
         for (int b = 0; b < 2; b++) {
-            double u0 = box[b][0], u1 = box[b][1], v0 = box[b][2], v1 = box[b][3];
+            const double *x = box[i < 3 ? b : b + 2];
+            double u0 = x[0], u1 = x[1], v0 = x[2], v1 = x[3];
             double inside = region_curvature(&s[i], u0, u1, v0, v1, 16);
             double side = boundary_curvature(&s[i], u0, u1, v0, v1, 16);
             double corner = corner_turning(&s[i], u0, u1, v0, v1);
@@ -115,6 +118,8 @@ static void test_region_with_boundary(void)
             err = worse(err, inside + side + corner - 2 * pi());
             if (i < 2) {
                 err_inside = worse(err_inside, inside - (u1 - u0) * (sin(v1) - sin(v0)));
+            } else if (i == 2) {
+                straight = worse(straight, side);
             } else {
                 CHECK(fabs(inside) > 0.01 && fabs(side) > 0.01 &&
                       fabs(corner - 2 * pi()) > 0.01);
@@ -123,6 +128,7 @@ static void test_region_with_boundary(void)
     }
     CHECK_LE(err, 1e-6);
     CHECK_LE(err_inside, 1e-6);
+    CHECK_LE(straight, 1e-6);
 }
 
 int main(void)

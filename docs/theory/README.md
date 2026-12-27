@@ -67,7 +67,7 @@ The closed forms are written out again in `tests/test_surface.c`, independently 
 | `test_angle_defects` | the sum of the defects against $2\pi(V - E + F)$ for 6 spheres, 15 grids (torus, annulus, disc) and a double torus, as built and with every vertex moved at random | $1 \times 10^{-6}$ (absolute) |
 | `test_defects_approach_curvature` | the defects of the upper half of the sphere refined 5 times against $2\pi$ | 1 % |
 | `test_closed_surfaces` | $\int K\, dA$ over the sphere against $4\pi$ and over the torus against 0 | $1 \times 10^{-6}$ (absolute) |
-| `test_region_with_boundary` | the three terms against $2\pi$ for two rectangles on the sphere, the torus and the saddle; the curvature inside against $(u_1 - u_0)(\sin v_1 - \sin v_0)$ on the first two | $1 \times 10^{-6}$ (absolute) |
+| `test_region_with_boundary` | the three terms against $2\pi$ for two rectangles on the sphere, the torus and the saddle in two parametrizations; the curvature inside against $(u_1 - u_0)(\sin v_1 - \sin v_0)$ on the first two; the sides against 0 on the graph $z = xy$, whose coordinate lines are straight; every term counts in polar coordinates | $1 \times 10^{-6}$ (absolute); more than 0.01 |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law

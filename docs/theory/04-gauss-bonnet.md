@@ -14,7 +14,7 @@ Then $\sum_p K(p) = 2\pi\chi$, exactly, for any position of the vertices.
 
 *Figure: the curvature of the torus $(2, 1)$ between $-\pi$ and the angle $v$ around the tube: the sum of the angle defects of a mesh of 96 by 48 cells (dots) and the integral $2\pi (\sin v)$ of $K$ (line). The inner half contributes $-4\pi$, the outer half $4\pi$, the total is 0.*
 
-**Assumptions and where they break.** Every triangle has a positive area, or its angles are not defined, and every edge belongs to at most two triangles. The defects approximate $\int K\, dA$ over the neighbourhood of a vertex on a fine mesh of good triangles, but their sum needs no such limit.
+**Assumptions and where they break.** Every triangle has a positive area, or its angles are not defined, every edge belongs to at most two triangles, and the triangles are listed with a consistent orientation. The defects approximate $\int K\, dA$ over the neighbourhood of a vertex on a fine mesh of good triangles, but their sum needs no such limit.
 
 **Proof outline.** The angles of all triangles add up to $\pi F$. With $V_b$ boundary vertices, which are as many as the boundary edges, $\sum K(p) = 2\pi V - \pi V_b - \pi F$. Counting the sides of the triangles gives $3F = 2E - V_b$, so $\pi F = 2\pi E - \pi V_b - 2\pi F$, and the sum is $2\pi(V - E + F)$. See Banchoff, "Critical points and curvature for embedded polyhedra", *Journal of Differential Geometry* 1 (1967) 245–256.
 
@@ -32,9 +32,9 @@ where $k_g$ is the geodesic curvature of the boundary, traversed with $D$ on the
 
 $$k_g\, ds = \sqrt{EG - F^2}\ \frac{\Gamma^v_{uu}}{E}\, du \quad (v \text{ constant}), \qquad k_g\, ds = -\sqrt{EG - F^2}\ \frac{\Gamma^u_{vv}}{G}\, dv \quad (u \text{ constant}).$$
 
-![The three terms for squares on the saddle](figures/gauss-bonnet-saddle.svg)
+![The three terms for polar rectangles on the saddle](figures/gauss-bonnet-saddle.svg)
 
-*Figure: the three terms for the squares $\lvert x \rvert, \lvert y \rvert \le a$ on the saddle $z = xy$ against $a$. The curvature inside becomes more negative, the corners turn by other angles than $\pi/2$ and the sides bend; the sum stays at $2\pi$.*
+*Figure: the three terms for the regions $0.4 \le \rho \le a$, $0.2 \le \theta \le 1.1$ of the saddle $z = xy$ in polar coordinates, against $a$. The curvature inside becomes more negative, the corners turn by other angles than $\pi/2$ and the sides bend; the sum stays at $2\pi$.*
 
 **Assumptions and where they break.** The parametrization is regular on the closed rectangle. The full sphere in longitude and latitude is singular at the poles, but the integral of $K\, dA = \cos v\, du\, dv$ exists and the quadrature never evaluates the poles themselves.
 
@@ -42,4 +42,4 @@ $$k_g\, ds = \sqrt{EG - F^2}\ \frac{\Gamma^v_{uu}}{E}\, du \quad (v \text{ const
 
 **Code.** `region_curvature` in `src/gauss_bonnet.c` integrates $K \sqrt{EG - F^2}$ over a rectangle of parameters by five-point Gauss quadrature in cells, with $K$ from `gaussian_curvature`; `boundary_curvature` integrates $k_g$ along the four sides with the symbols of `christoffel_symbols`; `corner_turning` adds the four turning angles.
 
-**Numerical check.** `test_closed_surfaces`: the integral over the whole sphere is $4\pi$ and over the torus 0, within $1 \times 10^{-6}$. `test_region_with_boundary`: for two rectangles on each of the sphere, the torus and the saddle, the three terms add up to $2\pi$ within $1 \times 10^{-6}$; on the sphere and the torus $\int K\, dA = (u_1 - u_0)(\sin v_1 - \sin v_0)$ within $1 \times 10^{-6}$, and on the saddle no term is zero.
+**Numerical check.** `test_closed_surfaces`: the integral over the whole sphere is $4\pi$ and over the torus 0, within $1 \times 10^{-6}$. `test_region_with_boundary`: for two rectangles on each of the sphere, the torus, the saddle as a graph and the saddle in polar coordinates, the three terms add up to $2\pi$ within $1 \times 10^{-6}$. On the sphere and the torus $\int K\, dA = (u_1 - u_0)(\sin v_1 - \sin v_0)$ within $1 \times 10^{-6}$. The coordinate lines of the graph $z = xy$ are straight lines, so there the sides contribute 0 within $1 \times 10^{-6}$; in polar coordinates the sides, the inside and the deviation of the corners from $2\pi$ are all larger than 0.01.
