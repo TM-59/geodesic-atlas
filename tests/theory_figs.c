@@ -3,6 +3,7 @@
  * Everything plotted is computed by the models in src; nothing is drawn by hand. */
 #include "../src/gauss_bonnet.h"
 #include "../src/geodesic.h"
+#include "../src/holonomy.h"
 #include "../src/mesh.h"
 #include "../src/surface.h"
 #include "../src/svg.h"
@@ -337,6 +338,67 @@ static int gauss_bonnet_figures(void)
            svg_plot(path("gauss-bonnet-saddle.svg"), &cr, sr, 4);
 }
 
+/* An ellipse in the plane of the parameters: {u, v, half axis in u, half axis in v}. */
+static GeodesicState ellipse_at(const void *data, double t)
+{
+    const double *e = data;
+    double c = cos(2 * PI * t), s = sin(2 * PI * t);
+    GeodesicState x = {e[0] + e[2] * c, e[1] + e[3] * s, -2 * PI * e[2] * s, 2 * PI * e[3] * c};
+    return x;
+}
+
+/* The circle of latitude *data. */
+static GeodesicState latitude_at(const void *data, double t)
+{
+    GeodesicState x = {2 * PI * t, *(const double *)data, 2 * PI, 0};
+    return x;
+}
+
+/* S10: the rotation around loops on three surfaces against the curvature inside. */
+static int holonomy_figure(void)
+{
+    enum { M = 10, N = 64 };
+    static double inside[3][M], turn[3][M];
+    const TangentVector w = {0.6, 0.3};
+    const char *names[3] = {"sphere, circles of latitude", "torus, ellipses", "saddle, circles"};
+    const char *colors[3] = {"#1f77b4", "#d62728", "#2ca02c"};
+    Surface s[3] = {sphere(1.0), torus(2.0, 1.0), saddle()};
+    Series sr[4];
+    for (int k = 0; k < 3; k++) {
+        double worst = 0;
+        for (int i = 0; i < M; i++) {
+            double latitude = 0.6 + 0.08 * i, size = 0.1 * (i + 1);
+            const double on_torus[4] = {0.5, i % 2 ? 0.2 : PI - 0.2, size, size};
+            const double on_saddle[4] = {0, 0, 1.6 * size, 1.6 * size};
+            const double *loop = k == 0 ? &latitude : k == 1 ? on_torus : on_saddle;
+            Path path = k == 0 ? latitude_at : ellipse_at;
+            GeodesicState x = path(loop, 0);
+            turn[k][i] = rotation_angle(&s[k], x.u, x.v, w, parallel_transport(&s[k], path, loop, 400, w));
+            if (k == 0) {
+                inside[k][i] = 2 * PI * (1 - sin(latitude));
+            } else if (k == 1) {
+                /* The integral of cos v du dv by Green's theorem. */
+                inside[k][i] = 0;
+                for (int j = 0; j < N; j++) {
+                    GeodesicState y = ellipse_at(loop, (double)j / N);
+                    inside[k][i] -= sin(y.v) * y.du / N;
+                }
+            } else {
+                inside[k][i] = 2 * PI * (1 / sqrt(1 + loop[2] * loop[2]) - 1);
+            }
+            worst = fmax(worst, fabs(turn[k][i] - inside[k][i]));
+        }
+        fprintf(values, "| holonomy | %s, %d loops | largest difference %.1e |\n", names[k], M, worst);
+        sr[k + 1] = (Series){names[k], inside[k], turn[k], M, colors[k], SVG_DOTS};
+    }
+    const double line[2] = {-3, 3};
+    sr[0] = (Series){"y = x", line, line, 2, "#888888", SVG_LINE};
+    Chart c = {"A vector carried around a loop turns by the curvature inside",
+               "integral of K over the enclosed region", "rotation of the vector", -4, 4, -4, 4, NULL, 0,
+               8};
+    return svg_plot(path("holonomy.svg"), &c, sr, 4);
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 2 || strlen(argv[1]) >= sizeof dir) {
@@ -353,7 +415,7 @@ int main(int argc, char **argv)
                     "edit by hand.\n\nCentral differences with step h = 1e-4 unless the row says "
                     "otherwise.\n\n| Figure | Point | Value |\n|---|---|---|\n");
     int bad = sphere_figure() | step_order() | torus_figure() | saddle_figure() | invariance() |
-              geodesic_figures() | euler_figure() | gauss_bonnet_figures();
+              geodesic_figures() | euler_figure() | gauss_bonnet_figures() | holonomy_figure();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
