@@ -1,6 +1,7 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every curvature is computed by src/surface.c; nothing is drawn by hand. */
+ * Everything plotted is computed by the models in src; nothing is drawn by hand. */
+#include "../src/geodesic.h"
 #include "../src/surface.h"
 #include "../src/svg.h"
 
@@ -179,6 +180,65 @@ static int invariance(void)
     return svg_plot(path("invariance.svg"), &c, s, 4);
 }
 
+/* S05 and S06: geodesics of the sphere on their great circles, and three geodesics of a torus. */
+static int geodesic_figures(void)
+{
+    enum { DOTS = 12, LINE = 121, LONG = 501 };
+    const char *colors[3] = {"#1f77b4", "#d62728", "#2ca02c"};
+    const char *names[3][2] = {{"great circle, 20 deg", "integrated, 20 deg"},
+                               {"great circle, 40 deg", "integrated, 40 deg"},
+                               {"great circle, 60 deg", "integrated, 60 deg"}};
+    static double du[3][DOTS], dv[3][DOTS], lu[3][LINE], lv[3][LINE], time[LONG], tube[3][LONG];
+    Series on_sphere[6], on_torus[4];
+    Surface ball = sphere(1.0), ring = torus(2.0, 1.0);
+    for (int a = 0; a < 3; a++) {
+        double angle = (20 + 20 * a) * PI / 180, worst = 0;
+        GeodesicState start = unit_direction(&ball, 0, 0, angle);
+        for (int i = 0; i < DOTS; i++) {
+            double t = 3.0 * i / (DOTS - 1);
+            GeodesicState x = geodesic(&ball, start, t, 400);
+            du[a][i] = x.u;
+            dv[a][i] = x.v;
+            double off = fabs(x.v - asin(sin(angle) * sin(t)));
+            worst = off > worst ? off : worst;
+        }
+        for (int i = 0; i < LINE; i++) {
+            double t = 3.0 * i / (LINE - 1);
+            lu[a][i] = atan2(cos(angle) * sin(t), cos(t));
+            lv[a][i] = asin(sin(angle) * sin(t));
+        }
+        fprintf(values, "| geodesic sphere | %d degrees, length 3 | largest latitude error %.1e |\n",
+                20 + 20 * a, worst);
+        on_sphere[2 * a] = (Series){names[a][0], lu[a], lv[a], LINE, colors[a], SVG_LINE};
+        on_sphere[2 * a + 1] = (Series){names[a][1], du[a], dv[a], DOTS, colors[a], SVG_DOTS};
+    }
+    const double constants[3] = {0.6, 1.5, 2.5};
+    const char *labels[3] = {"c = 0.6", "c = 1.5", "c = 2.5"};
+    for (int a = 0; a < 3; a++) {
+        GeodesicState x = unit_direction(&ring, 0, 0, acos(constants[a] / 3));
+        double nearest = 3, drift = 0;
+        for (int i = 0; i < LONG; i++) {
+            time[i] = 0.04 * i;
+            tube[a][i] = x.v;
+            double rho = 2 + cos(x.v), off = fabs(rho * rho * x.du - constants[a]);
+            nearest = rho < nearest ? rho : nearest;
+            drift = off > drift ? off : drift;
+            x = geodesic(&ring, x, 0.04, 4);
+        }
+        fprintf(values, "| geodesic torus | c = %.1f, length 20 | smallest rho %.4f, drift of c %.1e |\n",
+                constants[a], nearest, drift);
+        on_torus[a] = (Series){labels[a], time, tube[a], LONG, colors[a], SVG_LINE};
+    }
+    const double ends[2] = {0, 20}, inner[2] = {PI, PI};
+    on_torus[3] = (Series){"inner equator v = pi", ends, inner, 2, "#888888", SVG_LINE};
+    Chart cs = {"Geodesics of the unit sphere from (0, 0)", "longitude u", "latitude v", 0, 3.2, 0,
+                1.2, NULL, 0, 4};
+    Chart ct = {"Geodesics of the torus R = 2, r = 1", "length along the geodesic",
+                "angle v around the tube", 0, 20, -2.5, 10, NULL, 0, 5};
+    return svg_plot(path("geodesic-sphere.svg"), &cs, on_sphere, 6) |
+           svg_plot(path("geodesic-torus.svg"), &ct, on_torus, 4);
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 2 || strlen(argv[1]) >= sizeof dir) {
@@ -194,7 +254,8 @@ int main(int argc, char **argv)
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); do not "
                     "edit by hand.\n\nCentral differences with step h = 1e-4 unless the row says "
                     "otherwise.\n\n| Figure | Point | Value |\n|---|---|---|\n");
-    int bad = sphere_figure() | step_order() | torus_figure() | saddle_figure() | invariance();
+    int bad = sphere_figure() | step_order() | torus_figure() | saddle_figure() | invariance() |
+              geodesic_figures();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

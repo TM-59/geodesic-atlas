@@ -43,3 +43,9 @@ Central differences with step h = 1e-4 unless the row says otherwise.
 | invariance | rho = 1.0, theta = 1 | K polar = -0.250000000090, K graph = -0.249999999737; G polar = 1.173178, G graph = 1.291927 |
 | invariance | rho = 2.0, theta = 1 | K polar = -0.039999998228, K graph = -0.039999999958; G polar = 6.770851, G graph = 2.167706 |
 | invariance | hemisphere graph, R = 1, (u, v) = (0.4, -0.5) | K = 1.000000007030 (1 / R^2 = 1) |
+| geodesic sphere | 20 degrees, length 3 | largest latitude error 2.8e-11 |
+| geodesic sphere | 40 degrees, length 3 | largest latitude error 9.1e-11 |
+| geodesic sphere | 60 degrees, length 3 | largest latitude error 3.7e-10 |
+| geodesic torus | c = 0.6, length 20 | smallest rho 1.0000, drift of c 8.6e-11 |
+| geodesic torus | c = 1.5, length 20 | smallest rho 1.5000, drift of c 2.8e-11 |
+| geodesic torus | c = 2.5, length 20 | smallest rho 2.5000, drift of c 2.4e-11 |
