@@ -10,6 +10,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 ## Pages
 
 1. [Gaussian curvature of surfaces](01-gaussian-curvature.md) — the formula from the two fundamental forms, the sphere, the torus, the saddle and the independence of the parametrization
+2. [Geodesics](02-geodesics.md) — the geodesic equations from the Christoffel symbols, great circles, and Clairaut's relation on the torus
 
 ## How the pieces depend on each other
 
@@ -19,6 +20,9 @@ flowchart TD
     S01 --> S03["S03 saddle z = xy: K = -1/(1 + x^2 + y^2)^2"]
     S01 --> S04["S04 K does not depend on the parametrization"]
     S03 --> S04
+    S05["S05 geodesic equations; great circles on the sphere"]
+    S01 --> S05
+    S05 --> S06["S06 Clairaut on the torus: rho cos(psi) is constant"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -29,6 +33,8 @@ flowchart TD
 | S02 | The torus $((R + r\cos v)\cos u, (R + r\cos v)\sin u, r\sin v)$ with $R > r > 0$ has $K = \cos v / \big(r (R + r\cos v)\big)$: positive on the outer half, negative on the inner half, zero on the top and bottom circles | [1](01-gaussian-curvature.md) | `figures/torus.svg` | `src/surface.c#torus`, `src/surface.c#gaussian_curvature` | `tests/test_surface.c#test_torus_curvature` |
 | S03 | The saddle $z = xy$ has $K = -1/(1 + x^2 + y^2)^2$, negative everywhere and $-1$ at the origin | [1](01-gaussian-curvature.md) | `figures/saddle.svg` | `src/surface.c#saddle`, `src/surface.c#gaussian_curvature` | `tests/test_surface.c#test_saddle_curvature` |
 | S04 | $K$ at a point does not depend on the parametrization: the hemisphere as a graph has $K = 1/R^2$, and the saddle in polar coordinates gives the same $K$ as the graph although the fundamental forms differ | [1](01-gaussian-curvature.md) | `figures/invariance.svg` | `src/surface.c#sphere_graph`, `src/surface.c#saddle_polar`, `src/surface.c#gaussian_curvature` | `tests/test_surface.c#test_curvature_does_not_depend_on_parametrization` |
+| S05 | A geodesic satisfies $\ddot x^k + \Gamma^k_{ij} \dot x^i \dot x^j = 0$; on the sphere it is a great circle, so the distance between its ends equals its length up to $\pi R$ | [2](02-geodesics.md) | `figures/geodesic-sphere.svg` | `src/geodesic.c#christoffel_symbols`, `src/geodesic.c#geodesic`, `src/geodesic.c#unit_direction` | `tests/test_geodesic.c#test_christoffel_symbols`, `tests/test_geodesic.c#test_sphere_geodesics_are_great_circles` |
+| S06 | On the torus $\rho \cos\psi = c$ is constant along a geodesic, which passes the inner equator if $\lvert c \rvert < R - r$ and stays at $\rho \ge \lvert c \rvert$ otherwise | [2](02-geodesics.md) | `figures/geodesic-torus.svg` | `src/geodesic.c#geodesic`, `src/geodesic.c#clairaut_constant` | `tests/test_geodesic.c#test_clairaut_relation` |
 
 ## Checks and tolerances
 
@@ -42,6 +48,9 @@ The closed forms are written out again in `tests/test_surface.c`, independently 
 | `test_torus_curvature` | $K$ against $\cos v / (r(R + r\cos v))$ for $(R, r) = (2, 1)$ and $(3, 0.5)$, $v = k\pi/6$, $u = 0$ and $u = 1.1$, error divided by the largest $\lvert K \rvert = 1/(r(R - r))$; $K$ at $v = 0$ and $v = \pi$ against $1/(r(R + r))$ and $-1/(r(R - r))$; the sign of $K$ on each half | $1 \times 10^{-6}$; $1 \times 10^{-6}$ (relative); exact |
 | `test_saddle_curvature` | $K$ against $-1/(1 + x^2 + y^2)^2$ on a $6 \times 6$ grid of $x, y \in [-2, 1.5]$ | $1 \times 10^{-6}$ (relative) |
 | `test_curvature_does_not_depend_on_parametrization` | hemisphere graph $K$ against $1/R^2$ for $u^2 + v^2 \le R^2/2$; polar saddle $K$ at $(\rho, \theta)$ against graph saddle $K$ at $(\rho\cos\theta, \rho\sin\theta)$ for $\rho = 0.3, 1, 2$; $G$ of the two saddles differs by more than 0.1 | $1 \times 10^{-6}$ (relative); exact |
+| `test_christoffel_symbols` | the six symbols of the sphere of radius 2.5 and the torus $(2, 1)$ at six points against the closed forms | $1 \times 10^{-9}$ (absolute) |
+| `test_sphere_geodesics_are_great_circles` | for $R = 1$ and 2.5, five directions and lengths $0.5 R, \dots, 3R$: the great-circle distance between the ends against the length; the end point against $\cos(t/R)\, p + R\sin(t/R)\, w$ | $1 \times 10^{-8} R$ |
+| `test_clairaut_relation` | 14 geodesics of length 40 on two tori: $\rho^2 \dot u$ against its first value, the squared speed against 1, $\rho \ge \lvert c \rvert$; the inner equator is crossed if and only if $\lvert c \rvert < R - r$ | $1 \times 10^{-8}$; $1 \times 10^{-8}$; $1 \times 10^{-8}$; exact |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
