@@ -4,11 +4,13 @@
 #include "../src/gauss_bonnet.h"
 #include "../src/geodesic.h"
 #include "../src/holonomy.h"
+#include "../src/hyperbolic.h"
 #include "../src/mesh.h"
 #include "../src/surface.h"
 #include "../src/svg.h"
 
 #include <math.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -399,6 +401,77 @@ static int holonomy_figure(void)
     return svg_plot(path("holonomy.svg"), &c, sr, 4);
 }
 
+/* S11: triangles drawn in the disc, and angle sum against area for random triangles. */
+static int hyperbolic_figures(void)
+{
+    enum { SIDE = 40, LINE = 3 * SIDE + 1, CIRCLE = 181, M = 150 };
+    static double cx[CIRCLE], cy[CIRCLE], x[4][LINE], y[4][LINE], area[M], sum[M];
+    const char *names[4] = {"angles 50 deg", "angles 30 deg", "angles 10 deg", "angles pi/2, pi/3, pi/7"};
+    const char *colors[4] = {"#1f77b4", "#2ca02c", "#d62728", "#9467bd"};
+    Series disc[5];
+    for (int i = 0; i < CIRCLE; i++) {
+        cx[i] = cos(2 * PI * i / (CIRCLE - 1));
+        cy[i] = sin(2 * PI * i / (CIRCLE - 1));
+    }
+    disc[0] = (Series){"unit circle, infinitely far", cx, cy, CIRCLE, "#888888", SVG_LINE};
+    for (int k = 0; k < 4; k++) {
+        DiscPoint p[3], d;
+        double angle = (50 - 20 * k) * PI / 180;
+        for (int i = 0; i < 3 && k < 3; i++) {
+            /* The corners are at the distance R from the centre, cosh R = cot(pi/3) cot(angle/2). */
+            double r = tanh(acosh(1 / (tan(PI / 3) * tan(angle / 2))) / 2);
+            p[i].x = r * sin(2 * PI * i / 3);
+            p[i].y = r * cos(2 * PI * i / 3);
+        }
+        if (k == 3) {
+            p[0].x = p[0].y = p[1].y = p[2].x = 0;
+            p[1].x = tanh(acosh(cos(PI / 7) / sin(PI / 3)) / 2);
+            p[2].y = tanh(acosh(cos(PI / 3) / sin(PI / 7)) / 2);
+        }
+        for (int i = 0; i < LINE; i++) {
+            int s = i / SIDE % 3;
+            DiscPoint z = disc_segment(p[s], p[(s + 1) % 3], (double)(i % SIDE) / SIDE, &d);
+            x[k][i] = z.x;
+            y[k][i] = z.y;
+        }
+        double angles = disc_angle(p[0], p[1], p[2]) + disc_angle(p[1], p[2], p[0]) +
+                        disc_angle(p[2], p[0], p[1]);
+        fprintf(values, "| hyperbolic | %s | angle sum %.9f, area %.9f, sum of both - pi = %.1e |\n",
+                names[k], angles, disc_triangle_area(p[0], p[1], p[2]),
+                angles + disc_triangle_area(p[0], p[1], p[2]) - PI);
+        disc[k + 1] = (Series){names[k], x[k], y[k], LINE, colors[k], SVG_LINE};
+    }
+    uint64_t state = 8;
+    double worst = 0;
+    for (int i = 0; i < M; i++) {
+        DiscPoint p[3];
+        for (int k = 0; k < 3; k++) {
+            double random[2];
+            for (int j = 0; j < 2; j++) {
+                state = state * 6364136223846793005u + 1442695040888963407u;
+                random[j] = (double)(state >> 11) / 9007199254740992.0;
+            }
+            p[k].x = 0.9 * sqrt(random[0]) * cos(2 * PI * random[1]);
+            p[k].y = 0.9 * sqrt(random[0]) * sin(2 * PI * random[1]);
+        }
+        area[i] = disc_triangle_area(p[0], p[1], p[2]);
+        sum[i] = disc_angle(p[0], p[1], p[2]) + disc_angle(p[1], p[2], p[0]) +
+                 disc_angle(p[2], p[0], p[1]);
+        worst = fmax(worst, fabs(sum[i] + area[i] - PI));
+    }
+    fprintf(values, "| hyperbolic | %d random triangles | largest abs(angle sum + area - pi) %.1e |\n", M,
+            worst);
+    const double lx[2] = {0, PI}, ly[2] = {PI, 0};
+    Series sr[2] = {{"pi - area", lx, ly, 2, "#d62728", SVG_LINE},
+                    {"random triangles", area, sum, M, "#1f77b4", SVG_DOTS}};
+    /* Equal scales on both axes: the plot is 630 by 320. */
+    Chart cd = {"Triangles in the Poincare disc", "", "", -2.165625, 2.165625, -1.1, 1.1, NULL, 0, 4};
+    Chart cs = {"Angle sum of hyperbolic triangles", "area", "sum of the angles", 0, 3.5, 0, 3.5,
+                NULL, 0, 7};
+    return svg_plot(path("hyperbolic-triangles.svg"), &cd, disc, 5) |
+           svg_plot(path("hyperbolic-defect.svg"), &cs, sr, 2);
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 2 || strlen(argv[1]) >= sizeof dir) {
@@ -415,7 +488,8 @@ int main(int argc, char **argv)
                     "edit by hand.\n\nCentral differences with step h = 1e-4 unless the row says "
                     "otherwise.\n\n| Figure | Point | Value |\n|---|---|---|\n");
     int bad = sphere_figure() | step_order() | torus_figure() | saddle_figure() | invariance() |
-              geodesic_figures() | euler_figure() | gauss_bonnet_figures() | holonomy_figure();
+              geodesic_figures() | euler_figure() | gauss_bonnet_figures() | holonomy_figure() |
+              hyperbolic_figures();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
