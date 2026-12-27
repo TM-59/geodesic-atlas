@@ -1,6 +1,7 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
  * Everything plotted is computed by the models in src; nothing is drawn by hand. */
+#include "../src/gauss_bonnet.h"
 #include "../src/geodesic.h"
 #include "../src/mesh.h"
 #include "../src/surface.h"
@@ -279,6 +280,63 @@ static int euler_figure(void)
     return svg_plot(path("euler-characteristic.svg"), &c, s, 4);
 }
 
+/* S08 and S09: the curvature of a torus accumulated around the tube, and the three terms for polar
+ * rectangles on the saddle. */
+static int gauss_bonnet_figures(void)
+{
+    enum { NU = 96, NV = 48, LINE = 121, SIZES = 25 };
+    static double defect[NU * NV], v[NV], sum[NV], lv[LINE], exact[LINE];
+    static double a[SIZES], term[4][SIZES];
+    Surface ring = torus(2.0, 1.0), polar = saddle_polar();
+    Mesh m;
+    if (mesh_grid(&m, &ring, 0, 2 * PI, NU, 1, -PI, PI, NV, 1) != 0) {
+        return -1;
+    }
+    double total = angle_defects(&m, defect), so_far = 0, first = 0, worst = 0;
+    for (int j = 0; j < NV; j++) {
+        double row = 0;
+        for (int i = 0; i < NU; i++) {
+            row += defect[j * NU + i];
+        }
+        first = j == 0 ? row : first;
+        so_far += row;
+        /* The row at v_j stands for the strip half a cell to both sides. */
+        v[j] = -PI + 2 * PI * (j + 0.5) / NV;
+        sum[j] = so_far - first / 2;
+        worst = fmax(worst, fabs(sum[j] - 2 * PI * sin(v[j])));
+    }
+    mesh_free(&m);
+    for (int i = 0; i < LINE; i++) {
+        lv[i] = -PI + 2 * PI * i / (LINE - 1);
+        exact[i] = 2 * PI * sin(lv[i]);
+    }
+    fprintf(values, "| gauss-bonnet | torus mesh, %d by %d cells | sum of the defects %.1e; largest "
+                    "difference from the integral %.4f |\n", NU, NV, total, worst);
+    for (int i = 0; i < SIZES; i++) {
+        a[i] = 0.5 + 1.5 * i / (SIZES - 1);
+        term[0][i] = region_curvature(&polar, 0.4, a[i], 0.2, 1.1, 8);
+        term[1][i] = boundary_curvature(&polar, 0.4, a[i], 0.2, 1.1, 8);
+        term[2][i] = corner_turning(&polar, 0.4, a[i], 0.2, 1.1);
+        term[3][i] = term[0][i] + term[1][i] + term[2][i];
+    }
+    int last = SIZES - 1;
+    fprintf(values, "| gauss-bonnet | polar saddle, a = 2 | inside %.6f, sides %.6f, corners %.6f, sum "
+                    "%.9f (2 pi = %.9f) |\n", term[0][last], term[1][last], term[2][last],
+            term[3][last], 2 * PI);
+    Series st[2] = {{"integral of K dA", lv, exact, LINE, "#d62728", SVG_LINE},
+                    {"sum of the angle defects", v, sum, NV, "#1f77b4", SVG_DOTS}};
+    Chart ct = {"Curvature of the torus between -pi and v", "angle v around the tube",
+                "accumulated curvature", -PI, PI, -8, 8, NULL, 0, 8};
+    Series sr[4] = {{"curvature inside", a, term[0], SIZES, "#1f77b4", SVG_LINE},
+                    {"geodesic curvature of the sides", a, term[1], SIZES, "#2ca02c", SVG_LINE},
+                    {"turning at the corners", a, term[2], SIZES, "#ff7f0e", SVG_LINE},
+                    {"sum of the three", a, term[3], SIZES, "#d62728", SVG_LINE_DOTS}};
+    Chart cr = {"Gauss-Bonnet on polar rectangles of the saddle", "outer radius a",
+                "contribution", 0.4, 2.0, -2, 8, NULL, 0, 5};
+    return svg_plot(path("gauss-bonnet-torus.svg"), &ct, st, 2) |
+           svg_plot(path("gauss-bonnet-saddle.svg"), &cr, sr, 4);
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 2 || strlen(argv[1]) >= sizeof dir) {
@@ -295,7 +353,7 @@ int main(int argc, char **argv)
                     "edit by hand.\n\nCentral differences with step h = 1e-4 unless the row says "
                     "otherwise.\n\n| Figure | Point | Value |\n|---|---|---|\n");
     int bad = sphere_figure() | step_order() | torus_figure() | saddle_figure() | invariance() |
-              geodesic_figures() | euler_figure();
+              geodesic_figures() | euler_figure() | gauss_bonnet_figures();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

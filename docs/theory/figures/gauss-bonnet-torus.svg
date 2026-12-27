@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" width="720" height="454" font-family="sans-serif" font-size="12">
+<rect width="720" height="454" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Curvature of the torus between -pi and v</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-3.14</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-8</text>
+<line x1="148.8" y1="44" x2="148.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="324.0" x2="700" y2="324.0" stroke="#e3e3e3"/>
+<text x="148.8" y="382" text-anchor="middle" fill="#444">-2.36</text>
+<text x="62" y="328.0" text-anchor="end" fill="#444">-6</text>
+<line x1="227.5" y1="44" x2="227.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3"/>
+<text x="227.5" y="382" text-anchor="middle" fill="#444">-1.57</text>
+<text x="62" y="288.0" text-anchor="end" fill="#444">-4</text>
+<line x1="306.2" y1="44" x2="306.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="244.0" x2="700" y2="244.0" stroke="#e3e3e3"/>
+<text x="306.2" y="382" text-anchor="middle" fill="#444">-0.785</text>
+<text x="62" y="248.0" text-anchor="end" fill="#444">-2</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">0</text>
+<line x1="463.8" y1="44" x2="463.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="164.0" x2="700" y2="164.0" stroke="#e3e3e3"/>
+<text x="463.8" y="382" text-anchor="middle" fill="#444">0.785</text>
+<text x="62" y="168.0" text-anchor="end" fill="#444">2</text>
+<line x1="542.5" y1="44" x2="542.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="124.0" x2="700" y2="124.0" stroke="#e3e3e3"/>
+<text x="542.5" y="382" text-anchor="middle" fill="#444">1.57</text>
+<text x="62" y="128.0" text-anchor="end" fill="#444">4</text>
+<line x1="621.2" y1="44" x2="621.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="84.0" x2="700" y2="84.0" stroke="#e3e3e3"/>
+<text x="621.2" y="382" text-anchor="middle" fill="#444">2.36</text>
+<text x="62" y="88.0" text-anchor="end" fill="#444">6</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">3.14</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">8</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">angle v around the tube</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">accumulated curvature</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,204.0 75.2,210.6 80.5,217.1 85.8,223.7 91.0,230.1 96.3,236.5 101.5,242.8 106.7,249.0 112.0,255.1 117.2,261.1 122.5,266.8 127.7,272.4 133.0,277.9 138.3,283.1 143.5,288.1 148.8,292.9 154.0,297.4 159.2,301.7 164.5,305.7 169.7,309.4 175.0,312.8 180.2,316.0 185.5,318.8 190.8,321.3 196.0,323.5 201.2,325.4 206.5,326.9 211.8,328.1 217.0,329.0 222.3,329.5 227.5,329.7 232.7,329.5 238.0,329.0 243.2,328.1 248.5,326.9 253.7,325.4 259.0,323.5 264.2,321.3 269.5,318.8 274.8,316.0 280.0,312.8 285.2,309.4 290.5,305.7 295.8,301.7 301.0,297.4 306.2,292.9 311.5,288.1 316.8,283.1 322.0,277.9 327.2,272.4 332.5,266.8 337.8,261.1 343.0,255.1 348.2,249.0 353.5,242.8 358.8,236.5 364.0,230.1 369.2,223.7 374.5,217.1 379.8,210.6 385.0,204.0 390.2,197.4 395.5,190.9 400.8,184.3 406.0,177.9 411.2,171.5 416.5,165.2 421.8,159.0 427.0,152.9 432.2,146.9 437.5,141.2 442.8,135.6 448.0,130.1 453.2,124.9 458.5,119.9 463.8,115.1 469.0,110.6 474.2,106.3 479.5,102.3 484.8,98.6 490.0,95.2 495.2,92.0 500.5,89.2 505.8,86.7 511.0,84.5 516.2,82.6 521.5,81.1 526.8,79.9 532.0,79.0 537.3,78.5 542.5,78.3 547.8,78.5 553.0,79.0 558.2,79.9 563.5,81.1 568.8,82.6 574.0,84.5 579.2,86.7 584.5,89.2 589.8,92.0 595.0,95.2 600.2,98.6 605.5,102.3 610.8,106.3 616.0,110.6 621.2,115.1 626.5,119.9 631.8,124.9 637.0,130.1 642.2,135.6 647.5,141.2 652.8,146.9 658.0,152.9 663.2,159.0 668.5,165.2 673.8,171.5 679.0,177.9 684.2,184.3 689.5,190.9 694.8,197.4 700.0,204.0 "/>
+<circle cx="76.6" cy="212.2" r="3.5" fill="#1f77b4"/>
+<circle cx="89.7" cy="228.5" r="3.5" fill="#1f77b4"/>
+<circle cx="102.8" cy="244.4" r="3.5" fill="#1f77b4"/>
+<circle cx="115.9" cy="259.6" r="3.5" fill="#1f77b4"/>
+<circle cx="129.1" cy="273.8" r="3.5" fill="#1f77b4"/>
+<circle cx="142.2" cy="286.8" r="3.5" fill="#1f77b4"/>
+<circle cx="155.3" cy="298.5" r="3.5" fill="#1f77b4"/>
+<circle cx="168.4" cy="308.5" r="3.5" fill="#1f77b4"/>
+<circle cx="181.6" cy="316.7" r="3.5" fill="#1f77b4"/>
+<circle cx="194.7" cy="323.0" r="3.5" fill="#1f77b4"/>
+<circle cx="207.8" cy="327.2" r="3.5" fill="#1f77b4"/>
+<circle cx="220.9" cy="329.4" r="3.5" fill="#1f77b4"/>
+<circle cx="234.1" cy="329.4" r="3.5" fill="#1f77b4"/>
+<circle cx="247.2" cy="327.2" r="3.5" fill="#1f77b4"/>
+<circle cx="260.3" cy="323.0" r="3.5" fill="#1f77b4"/>
+<circle cx="273.4" cy="316.7" r="3.5" fill="#1f77b4"/>
+<circle cx="286.6" cy="308.5" r="3.5" fill="#1f77b4"/>
+<circle cx="299.7" cy="298.5" r="3.5" fill="#1f77b4"/>
+<circle cx="312.8" cy="286.8" r="3.5" fill="#1f77b4"/>
+<circle cx="325.9" cy="273.8" r="3.5" fill="#1f77b4"/>
+<circle cx="339.1" cy="259.6" r="3.5" fill="#1f77b4"/>
+<circle cx="352.2" cy="244.4" r="3.5" fill="#1f77b4"/>
+<circle cx="365.3" cy="228.5" r="3.5" fill="#1f77b4"/>
+<circle cx="378.4" cy="212.2" r="3.5" fill="#1f77b4"/>
+<circle cx="391.6" cy="195.8" r="3.5" fill="#1f77b4"/>
+<circle cx="404.7" cy="179.5" r="3.5" fill="#1f77b4"/>
+<circle cx="417.8" cy="163.6" r="3.5" fill="#1f77b4"/>
+<circle cx="430.9" cy="148.4" r="3.5" fill="#1f77b4"/>
+<circle cx="444.1" cy="134.2" r="3.5" fill="#1f77b4"/>
+<circle cx="457.2" cy="121.2" r="3.5" fill="#1f77b4"/>
+<circle cx="470.3" cy="109.5" r="3.5" fill="#1f77b4"/>
+<circle cx="483.4" cy="99.5" r="3.5" fill="#1f77b4"/>
+<circle cx="496.6" cy="91.3" r="3.5" fill="#1f77b4"/>
+<circle cx="509.7" cy="85.0" r="3.5" fill="#1f77b4"/>
+<circle cx="522.8" cy="80.8" r="3.5" fill="#1f77b4"/>
+<circle cx="535.9" cy="78.6" r="3.5" fill="#1f77b4"/>
+<circle cx="549.1" cy="78.6" r="3.5" fill="#1f77b4"/>
+<circle cx="562.2" cy="80.8" r="3.5" fill="#1f77b4"/>
+<circle cx="575.3" cy="85.0" r="3.5" fill="#1f77b4"/>
+<circle cx="588.4" cy="91.3" r="3.5" fill="#1f77b4"/>
+<circle cx="601.6" cy="99.5" r="3.5" fill="#1f77b4"/>
+<circle cx="614.7" cy="109.5" r="3.5" fill="#1f77b4"/>
+<circle cx="627.8" cy="121.2" r="3.5" fill="#1f77b4"/>
+<circle cx="640.9" cy="134.2" r="3.5" fill="#1f77b4"/>
+<circle cx="654.1" cy="148.4" r="3.5" fill="#1f77b4"/>
+<circle cx="667.2" cy="163.6" r="3.5" fill="#1f77b4"/>
+<circle cx="680.3" cy="179.5" r="3.5" fill="#1f77b4"/>
+<circle cx="693.4" cy="195.8" r="3.5" fill="#1f77b4"/>
+</g>
+<rect x="70" y="420" width="630" height="26" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#d62728" stroke-width="2"/><text x="98" y="437" fill="#222">integral of K dA</text>
+<circle cx="399" cy="433" r="4" fill="#1f77b4"/><text x="413" y="437" fill="#222">sum of the angle defects</text>
+</svg>
