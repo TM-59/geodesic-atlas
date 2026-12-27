@@ -49,3 +49,13 @@ Central differences with step h = 1e-4 unless the row says otherwise.
 | geodesic torus | c = 0.6, length 20 | smallest rho 1.0000, drift of c 8.6e-11 |
 | geodesic torus | c = 1.5, length 20 | smallest rho 1.5000, drift of c 2.8e-11 |
 | geodesic torus | c = 2.5, length 20 | smallest rho 2.5000, drift of c 2.4e-11 |
+| euler | sphere, level 0 | V = 12, E = 30, F = 20, V - E + F = 2 |
+| euler | sphere, level 4 | V = 2562, E = 7680, F = 5120, V - E + F = 2 |
+| euler | disc, level 0 | V = 25, E = 56, F = 32, V - E + F = 1 |
+| euler | disc, level 4 | V = 4225, E = 12416, F = 8192, V - E + F = 1 |
+| euler | torus, level 0 | V = 48, E = 144, F = 96, V - E + F = 0 |
+| euler | torus, level 4 | V = 12288, E = 36864, F = 24576, V - E + F = 0 |
+| euler | double torus, level 0 | V = 93, E = 285, F = 190, V - E + F = -2 |
+| euler | double torus, level 4 | V = 24318, E = 72960, F = 48640, V - E + F = -2 |
+| gauss-bonnet | torus mesh, 96 by 48 cells | sum of the defects -1.2e-12; largest difference from the integral 0.0004 |
+| gauss-bonnet | polar saddle, a = 2 | inside -0.433137, sides 1.584956, corners 5.131366, sum 6.283185315 (2 pi = 6.283185307) |

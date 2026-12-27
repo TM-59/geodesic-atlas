@@ -11,6 +11,8 @@ Why the program is correct, from the repository alone: every theorem the code re
 
 1. [Gaussian curvature of surfaces](01-gaussian-curvature.md) — the formula from the two fundamental forms, the sphere, the torus, the saddle and the independence of the parametrization
 2. [Geodesics](02-geodesics.md) — the geodesic equations from the Christoffel symbols, great circles, and Clairaut's relation on the torus
+3. [The Euler characteristic of meshes](03-euler-characteristic.md) — $V - E + F$ does not depend on the triangulation
+4. [The Gauss–Bonnet theorem](04-gauss-bonnet.md) — total curvature is $2\pi\chi$, for triangulated surfaces and for smooth regions with a boundary
 
 ## How the pieces depend on each other
 
@@ -23,6 +25,10 @@ flowchart TD
     S05["S05 geodesic equations; great circles on the sphere"]
     S01 --> S05
     S05 --> S06["S06 Clairaut on the torus: rho cos(psi) is constant"]
+    S07["S07 V - E + F = 2 - 2g"]
+    S07 --> S08["S08 angle defects add up to 2 pi chi"]
+    S01 --> S09["S09 curvature, sides and corners add up to 2 pi chi"]
+    S05 --> S09
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -35,6 +41,9 @@ flowchart TD
 | S04 | $K$ at a point does not depend on the parametrization: the hemisphere as a graph has $K = 1/R^2$, and the saddle in polar coordinates gives the same $K$ as the graph although the fundamental forms differ | [1](01-gaussian-curvature.md) | `figures/invariance.svg` | `src/surface.c#sphere_graph`, `src/surface.c#saddle_polar`, `src/surface.c#gaussian_curvature` | `tests/test_surface.c#test_curvature_does_not_depend_on_parametrization` |
 | S05 | A geodesic satisfies $\ddot x^k + \Gamma^k_{ij} \dot x^i \dot x^j = 0$; on the sphere it is a great circle, so the distance between its ends equals its length up to $\pi R$ | [2](02-geodesics.md) | `figures/geodesic-sphere.svg` | `src/geodesic.c#christoffel_symbols`, `src/geodesic.c#geodesic`, `src/geodesic.c#unit_direction` | `tests/test_geodesic.c#test_christoffel_symbols`, `tests/test_geodesic.c#test_sphere_geodesics_are_great_circles` |
 | S06 | On the torus $\rho \cos\psi = c$ is constant along a geodesic, which passes the inner equator if $\lvert c \rvert < R - r$ and stays at $\rho \ge \lvert c \rvert$ otherwise | [2](02-geodesics.md) | `figures/geodesic-torus.svg` | `src/geodesic.c#geodesic`, `src/geodesic.c#clairaut_constant` | `tests/test_geodesic.c#test_clairaut_relation` |
+| S07 | $\chi = V - E + F$ is the same for every triangulation of a surface: 2 for the sphere, 0 for the torus, 1 for the disc, and $\chi(A) + \chi(B) - 2$ for a connected sum | [3](03-euler-characteristic.md) | `figures/euler-characteristic.svg` | `src/mesh.c#mesh_counts`, `src/mesh.c#mesh_sphere`, `src/mesh.c#mesh_grid`, `src/mesh.c#mesh_refine`, `src/mesh.c#mesh_join` | `tests/test_mesh.c#test_sphere_meshes`, `tests/test_mesh.c#test_grid_meshes`, `tests/test_mesh.c#test_connected_sum`, `tests/test_mesh.c#test_midpoint_counts` |
+| S08 | The angle defects of a triangulated surface, $2\pi - \theta$ inside and $\pi - \theta$ on the boundary, add up to $2\pi\chi$ | [4](04-gauss-bonnet.md) | `figures/gauss-bonnet-torus.svg` | `src/gauss_bonnet.c#angle_defects` | `tests/test_gauss_bonnet.c#test_angle_defects`, `tests/test_gauss_bonnet.c#test_defects_approach_curvature` |
+| S09 | $\int K\, dA + \int k_g\, ds + \sum \alpha_i = 2\pi\chi$ for a region with corners; $\int K\, dA = 2\pi\chi$ for a closed surface | [4](04-gauss-bonnet.md) | `figures/gauss-bonnet-saddle.svg` | `src/gauss_bonnet.c#region_curvature`, `src/gauss_bonnet.c#boundary_curvature`, `src/gauss_bonnet.c#corner_turning` | `tests/test_gauss_bonnet.c#test_closed_surfaces`, `tests/test_gauss_bonnet.c#test_region_with_boundary` |
 
 ## Checks and tolerances
 
@@ -51,6 +60,14 @@ The closed forms are written out again in `tests/test_surface.c`, independently 
 | `test_christoffel_symbols` | the six symbols of the sphere of radius 2.5 and the torus $(2, 1)$ at six points against the closed forms | $1 \times 10^{-9}$ (absolute) |
 | `test_sphere_geodesics_are_great_circles` | for $R = 1$ and 2.5, five directions and lengths $0.5 R, \dots, 3R$: the great-circle distance between the ends against the length; the end point against $\cos(t/R)\, p + R\sin(t/R)\, w$ | $1 \times 10^{-8} R$ |
 | `test_clairaut_relation` | 14 geodesics of length 40 on two tori: $\rho^2 \dot u$ against its first value, the squared speed against 1, $\rho \ge \lvert c \rvert$; the inner equator is crossed if and only if $\lvert c \rvert < R - r$ | $1 \times 10^{-8}$; $1 \times 10^{-8}$; $1 \times 10^{-8}$; exact |
+| `test_sphere_meshes` | icosahedron after 0 to 5 refinements: $V = 10 \cdot 4^k + 2$, $E = 30 \cdot 4^k$, $F = 20 \cdot 4^k$, $\chi = 2$; the vertices lie on the unit sphere | exact; $1 \times 10^{-14}$ |
+| `test_grid_meshes` | 7 grid sizes, each refined 0 to 3 times: torus $\chi = 0$, open grid $\chi = 1$, grid closed in one direction $\chi = 0$; boundary edges only where there is a boundary | exact |
+| `test_connected_sum` | sphere # sphere, sphere # torus, torus # torus and three tori, refined 0 to 2 times: 2, 0, $-2$, $-4$ | exact |
+| `test_midpoint_counts` | counts after one refinement against $V + E$, $2E + 3F$, $4F$ | exact |
+| `test_angle_defects` | the sum of the defects against $2\pi(V - E + F)$ for 6 spheres, 15 grids (torus, annulus, disc) and a double torus, as built and with every vertex moved at random | $1 \times 10^{-6}$ (absolute) |
+| `test_defects_approach_curvature` | the defects of the upper half of the sphere refined 5 times against $2\pi$ | 1 % |
+| `test_closed_surfaces` | $\int K\, dA$ over the sphere against $4\pi$ and over the torus against 0 | $1 \times 10^{-6}$ (absolute) |
+| `test_region_with_boundary` | the three terms against $2\pi$ for two rectangles on the sphere, the torus and the saddle in two parametrizations; the curvature inside against $(u_1 - u_0)(\sin v_1 - \sin v_0)$ on the first two; the sides against 0 on the graph $z = xy$, whose coordinate lines are straight; every term counts in polar coordinates | $1 \times 10^{-6}$ (absolute); more than 0.01 |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law
@@ -59,4 +76,5 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 
 | Function | What it is |
 |---|---|
+| `src/mesh.c#mesh_free` | releases a mesh |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |

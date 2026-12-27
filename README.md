@@ -40,6 +40,26 @@ The geodesic equations are integrated on any surface of the atlas, with the Chri
 | $\rho^2 \dot u$ along 14 geodesics of length 40 on two tori | largest drift $9.9 \times 10^{-11}$ | constant (Clairaut) | $1 \times 10^{-8}$ |
 | Geodesics that cross the inner equator | 8 of 14 | exactly those with $\lvert c \rvert < R - r$ | exact |
 
+### Euler characteristic of meshes
+
+$V - E + F$ of a triangulated surface depends on the surface only: 2 for the sphere, 0 for the torus, 1 for the disc. Meshes of spheres, of any surface of the atlas and of connected sums are counted at every refinement ([src/mesh.c](src/mesh.c), theory in [docs/theory/03-euler-characteristic.md](docs/theory/03-euler-characteristic.md)).
+
+### Gauss–Bonnet theorem
+
+The curvature of a surface adds up to $2\pi\chi$. On a mesh the curvature sits in the angle defects of the vertices; for a smooth region the geodesic curvature of its sides and the turning at its corners are added ([src/gauss_bonnet.c](src/gauss_bonnet.c), theory in [docs/theory/04-gauss-bonnet.md](docs/theory/04-gauss-bonnet.md)).
+
+![Curvature of the torus accumulated around the tube](docs/theory/figures/gauss-bonnet-torus.svg)
+
+![The three terms for polar rectangles on the saddle](docs/theory/figures/gauss-bonnet-saddle.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| $V - E + F$ of the sphere, 0 to 5 refinements (up to 20480 triangles) | 2 at every level | $2 - 2g = 2$ | exact |
+| 7 torus grids, each refined 0 to 3 times; double and triple torus | 0; $-2$ and $-4$ | $2 - 2g$ | exact |
+| Sum of the angle defects of 22 meshes, as built and with every vertex moved at random | largest error $2.4 \times 10^{-12}$ | $2\pi(V - E + F)$ | $1 \times 10^{-6}$ |
+| $\int K\, dA$ over the sphere and the torus | errors $2.1 \times 10^{-8}$ and $5.1 \times 10^{-8}$ | $4\pi$ and 0 | $1 \times 10^{-6}$ |
+| Inside, sides and corners of 8 rectangles on four parametrizations | largest error $1.9 \times 10^{-8}$ | $2\pi$ | $1 \times 10^{-6}$ |
+
 ## Running
 
 ```sh
@@ -54,7 +74,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Geometry and topology: Gauss–Bonnet theorem, Euler characteristic of meshes, Parallel transport and holonomy, Hyperbolic geometry in the Poincaré disc, Knot invariants: the Alexander polynomial, Linking number of two curves, Brouwer fixed-point theorem.
+Geometry and topology: Parallel transport and holonomy, Hyperbolic geometry in the Poincaré disc, Knot invariants: the Alexander polynomial, Linking number of two curves, Brouwer fixed-point theorem.
 
 ## License
 
