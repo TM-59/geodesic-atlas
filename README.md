@@ -27,6 +27,19 @@ What `make test` compares with theory (measured on the current code, step $h = 1
 
 The torus has positive curvature on its outer half, negative on its inner half and zero on the top and bottom circles; the saddle is negative everywhere. The error falls as $h^2$ until rounding, which grows like $\varepsilon / h^2$, takes over below $h \approx 10^{-4}$ (figure in the handbook).
 
+### Geodesics
+
+The geodesic equations are integrated on any surface of the atlas, with the Christoffel symbols taken from the parametrization by sixth-order differences. On the sphere the result is compared with great circles, on the torus with Clairaut's relation $\rho\cos\psi = c$, which also decides whether a geodesic winds around the tube ([src/geodesic.c](src/geodesic.c), theory in [docs/theory/02-geodesics.md](docs/theory/02-geodesics.md)).
+
+![Geodesics of the torus](docs/theory/figures/geodesic-torus.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Great-circle distance between the ends, 60 geodesics up to length $3R$ | largest difference $3.1 \times 10^{-11}$ of the radius | the length of the geodesic | $1 \times 10^{-8}$ |
+| Christoffel symbols of the sphere and the torus | largest error $1.4 \times 10^{-12}$ | closed forms | $1 \times 10^{-9}$ |
+| $\rho^2 \dot u$ along 14 geodesics of length 40 on two tori | largest drift $9.9 \times 10^{-11}$ | constant (Clairaut) | $1 \times 10^{-8}$ |
+| Geodesics that cross the inner equator | 8 of 14 | exactly those with $\lvert c \rvert < R - r$ | exact |
+
 ## Running
 
 ```sh
@@ -41,7 +54,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Geometry and topology: Geodesics on a sphere and a torus, Gauss–Bonnet theorem, Euler characteristic of meshes, Parallel transport and holonomy, Hyperbolic geometry in the Poincaré disc, Knot invariants: the Alexander polynomial, Linking number of two curves, Brouwer fixed-point theorem.
+Geometry and topology: Gauss–Bonnet theorem, Euler characteristic of meshes, Parallel transport and holonomy, Hyperbolic geometry in the Poincaré disc, Knot invariants: the Alexander polynomial, Linking number of two curves, Brouwer fixed-point theorem.
 
 ## License
 
