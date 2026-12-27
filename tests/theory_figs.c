@@ -2,6 +2,7 @@
  *   ./theory_figs docs/theory/figures
  * Everything plotted is computed by the models in src; nothing is drawn by hand. */
 #include "../src/geodesic.h"
+#include "../src/mesh.h"
 #include "../src/surface.h"
 #include "../src/svg.h"
 
@@ -239,6 +240,45 @@ static int geodesic_figures(void)
            svg_plot(path("geodesic-torus.svg"), &ct, on_torus, 4);
 }
 
+/* S07: V - E + F of a sphere, a disc, a torus and a double torus after each refinement. */
+static int euler_figure(void)
+{
+    enum { LEVELS = 5 };
+    const char *names[4] = {"sphere", "disc", "torus", "double torus"};
+    const char *colors[4] = {"#1f77b4", "#2ca02c", "#d62728", "#9467bd"};
+    static double level[LEVELS], chi[4][LEVELS];
+    Surface flat = saddle(), ring = torus(2.0, 1.0);
+    Series s[4];
+    Mesh m[4];
+    if (mesh_sphere(&m[0], 0) != 0 || mesh_grid(&m[1], &flat, -1, 1, 4, 0, -1, 1, 4, 0) != 0 ||
+        mesh_grid(&m[2], &ring, 0, 2 * PI, 8, 1, 0, 2 * PI, 6, 1) != 0 ||
+        mesh_join(&m[3], &m[2], 0, &m[2], 40) != 0) {
+        return -1;
+    }
+    for (int i = 0; i < 4; i++) {
+        for (int k = 0; k < LEVELS; k++) {
+            MeshCounts c = mesh_counts(&m[i]);
+            Mesh finer;
+            level[k] = k;
+            chi[i][k] = c.vertices - c.edges + c.faces;
+            if (k == 0 || k == LEVELS - 1) {
+                fprintf(values, "| euler | %s, level %d | V = %d, E = %d, F = %d, V - E + F = %.0f |\n",
+                        names[i], k, c.vertices, c.edges, c.faces, chi[i][k]);
+            }
+            if (mesh_refine(&finer, &m[i]) != 0) {
+                return -1;
+            }
+            mesh_free(&m[i]);
+            m[i] = finer;
+        }
+        mesh_free(&m[i]);
+        s[i] = (Series){names[i], level, chi[i], LEVELS, colors[i], SVG_LINE_DOTS};
+    }
+    Chart c = {"Euler characteristic at every refinement", "number of refinements", "V - E + F", -1, 5,
+               -3, 3, NULL, 0, 6};
+    return svg_plot(path("euler-characteristic.svg"), &c, s, 4);
+}
+
 int main(int argc, char **argv)
 {
     if (argc != 2 || strlen(argv[1]) >= sizeof dir) {
@@ -255,7 +295,7 @@ int main(int argc, char **argv)
                     "edit by hand.\n\nCentral differences with step h = 1e-4 unless the row says "
                     "otherwise.\n\n| Figure | Point | Value |\n|---|---|---|\n");
     int bad = sphere_figure() | step_order() | torus_figure() | saddle_figure() | invariance() |
-              geodesic_figures();
+              geodesic_figures() | euler_figure();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
