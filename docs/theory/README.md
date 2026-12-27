@@ -13,6 +13,8 @@ Why the program is correct, from the repository alone: every theorem the code re
 2. [Geodesics](02-geodesics.md) — the geodesic equations from the Christoffel symbols, great circles, and Clairaut's relation on the torus
 3. [The Euler characteristic of meshes](03-euler-characteristic.md) — $V - E + F$ does not depend on the triangulation
 4. [The Gauss–Bonnet theorem](04-gauss-bonnet.md) — total curvature is $2\pi\chi$, for triangulated surfaces and for smooth regions with a boundary
+5. [Parallel transport and holonomy](05-holonomy.md) — a vector carried around a loop turns by the curvature inside
+6. [Hyperbolic geometry in the Poincaré disc](06-hyperbolic.md) — the angles of a triangle add up to $\pi$ minus its area
 
 ## How the pieces depend on each other
 
@@ -29,6 +31,9 @@ flowchart TD
     S07 --> S08["S08 angle defects add up to 2 pi chi"]
     S01 --> S09["S09 curvature, sides and corners add up to 2 pi chi"]
     S05 --> S09
+    S09 --> S10["S10 rotation around a loop = enclosed curvature"]
+    S05 --> S10
+    S09 --> S11["S11 hyperbolic triangle: angle sum = pi - area"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -44,6 +49,8 @@ flowchart TD
 | S07 | $\chi = V - E + F$ is the same for every triangulation of a surface: 2 for the sphere, 0 for the torus, 1 for the disc, and $\chi(A) + \chi(B) - 2$ for a connected sum | [3](03-euler-characteristic.md) | `figures/euler-characteristic.svg` | `src/mesh.c#mesh_counts`, `src/mesh.c#mesh_sphere`, `src/mesh.c#mesh_grid`, `src/mesh.c#mesh_refine`, `src/mesh.c#mesh_join` | `tests/test_mesh.c#test_sphere_meshes`, `tests/test_mesh.c#test_grid_meshes`, `tests/test_mesh.c#test_connected_sum`, `tests/test_mesh.c#test_midpoint_counts` |
 | S08 | The angle defects of a triangulated surface, $2\pi - \theta$ inside and $\pi - \theta$ on the boundary, add up to $2\pi\chi$ | [4](04-gauss-bonnet.md) | `figures/gauss-bonnet-torus.svg` | `src/gauss_bonnet.c#angle_defects` | `tests/test_gauss_bonnet.c#test_angle_defects`, `tests/test_gauss_bonnet.c#test_defects_approach_curvature` |
 | S09 | $\int K\, dA + \int k_g\, ds + \sum \alpha_i = 2\pi\chi$ for a region with corners; $\int K\, dA = 2\pi\chi$ for a closed surface | [4](04-gauss-bonnet.md) | `figures/gauss-bonnet-saddle.svg` | `src/gauss_bonnet.c#region_curvature`, `src/gauss_bonnet.c#boundary_curvature`, `src/gauss_bonnet.c#corner_turning` | `tests/test_gauss_bonnet.c#test_closed_surfaces`, `tests/test_gauss_bonnet.c#test_region_with_boundary` |
+| S10 | Parallel transport around a loop that bounds a disc $D$ rotates every tangent vector by $\int_D K\, dA$ up to full turns; it keeps lengths and angles | [5](05-holonomy.md) | `figures/holonomy.svg` | `src/holonomy.c#parallel_transport`, `src/holonomy.c#rotation_angle` | `tests/test_holonomy.c#test_latitude_circles`, `tests/test_holonomy.c#test_loops_with_curvature`, `tests/test_holonomy.c#test_transport_keeps_lengths_and_angles`, `tests/test_holonomy.c#test_rectangle_on_torus` |
+| S11 | A geodesic triangle in the Poincaré disc ($K = -1$) has the area $\pi - (\alpha + \beta + \gamma)$ | [6](06-hyperbolic.md) | `figures/hyperbolic-triangles.svg`, `figures/hyperbolic-defect.svg` | `src/hyperbolic.c#disc_triangle_area`, `src/hyperbolic.c#disc_angle`, `src/hyperbolic.c#disc_distance`, `src/hyperbolic.c#disc_segment`, `src/hyperbolic.c#disc_move` | `tests/test_hyperbolic.c#test_defect_equals_area`, `tests/test_hyperbolic.c#test_triangle_2_3_7`, `tests/test_hyperbolic.c#test_distance`, `tests/test_hyperbolic.c#test_segment_is_geodesic` |
 
 ## Checks and tolerances
 
@@ -68,6 +75,14 @@ The closed forms are written out again in `tests/test_surface.c`, independently 
 | `test_defects_approach_curvature` | the defects of the upper half of the sphere refined 5 times against $2\pi$ | 1 % |
 | `test_closed_surfaces` | $\int K\, dA$ over the sphere against $4\pi$ and over the torus against 0 | $1 \times 10^{-6}$ (absolute) |
 | `test_region_with_boundary` | the three terms against $2\pi$ for two rectangles on the sphere, the torus and the saddle in two parametrizations; the curvature inside against $(u_1 - u_0)(\sin v_1 - \sin v_0)$ on the first two; the sides against 0 on the graph $z = xy$, whose coordinate lines are straight; every term counts in polar coordinates | $1 \times 10^{-6}$ (absolute); more than 0.01 |
+| `test_latitude_circles` | the rotation around circles of latitude $v_0$ against $2\pi(1 - \sin v_0)$, for two radii and six latitudes | $1 \times 10^{-6}$ (absolute) |
+| `test_loops_with_curvature` | the rotation around 5 ellipses on the sphere and the torus against $\int \cos v\, du\, dv$, and around 6 circles on the saddle against $2\pi(1/\sqrt{1 + \rho^2} - 1)$, some of them run backwards | $1 \times 10^{-6}$ (absolute) |
+| `test_transport_keeps_lengths_and_angles` | the products of two vectors before and after a loop on the sphere, the torus and the saddle; both turn by the same angle | $1 \times 10^{-8}$ (absolute) |
+| `test_rectangle_on_torus` | the rotation around a rectangle of parameters against $(u_1 - u_0)(\sin v_1 - \sin v_0)$ | $1 \times 10^{-6}$ (absolute) |
+| `test_defect_equals_area` | 300 random triangles with $\lvert z \rvert \le 0.9$: $\pi$ minus the angles against the area, and the area against an integral in polar coordinates around one corner | $1 \times 10^{-8}$ (absolute) |
+| `test_triangle_2_3_7` | the triangle with the angles $\pi/2, \pi/3, \pi/7$ built from its sides: the angles, and the area against $\pi/42$ | $1 \times 10^{-8}$ (relative; area absolute) |
+| `test_distance` | $d(0, r)$ against $\ln\frac{1 + r}{1 - r}$; the law of cosines on 200 triangles; distance, angle and area after moving the triangle | $1 \times 10^{-12}$ (absolute); $1 \times 10^{-8}$ (relative); $1 \times 10^{-8}$ (absolute) |
+| `test_segment_is_geodesic` | points of 200 segments against the circle orthogonal to the unit circle; the distances to both ends add up | $1 \times 10^{-12}$; $1 \times 10^{-8}$ (absolute) |
 | `test_worse_keeps_nan` | the helper `worse` that folds the largest error: `worse(NaN, 1)` and `worse(1, NaN)` are NaN, so an error seeded with NaN for a refused call stays NaN; `worse(1, 2)` and `worse(2, 1)` are 2 | exact |
 
 ## Public functions that state no law

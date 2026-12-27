@@ -60,6 +60,27 @@ The curvature of a surface adds up to $2\pi\chi$. On a mesh the curvature sits i
 | $\int K\, dA$ over the sphere and the torus | errors $2.1 \times 10^{-8}$ and $5.1 \times 10^{-8}$ | $4\pi$ and 0 | $1 \times 10^{-6}$ |
 | Inside, sides and corners of 8 rectangles on four parametrizations | largest error $1.9 \times 10^{-8}$ | $2\pi$ | $1 \times 10^{-6}$ |
 
+### Parallel transport and holonomy
+
+A tangent vector carried around a closed path without turning comes back rotated by the curvature inside the path. The transport equation is integrated along any path on any surface of the atlas ([src/holonomy.c](src/holonomy.c), theory in [docs/theory/05-holonomy.md](docs/theory/05-holonomy.md)).
+
+![Rotation of a transported vector against the enclosed curvature](docs/theory/figures/holonomy.svg)
+
+### Hyperbolic triangles
+
+In the Poincaré disc the angles of a triangle add up to $\pi$ minus its area. The angles are measured at the corners, the area is integrated along the sides from the metric ([src/hyperbolic.c](src/hyperbolic.c), theory in [docs/theory/06-hyperbolic.md](docs/theory/06-hyperbolic.md)).
+
+![Triangles in the Poincaré disc](docs/theory/figures/hyperbolic-triangles.svg)
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| Rotation around 12 circles of latitude | largest error $2.2 \times 10^{-9}$ | $2\pi(1 - \sin v_0)$ | $1 \times 10^{-6}$ |
+| Rotation around 10 ellipses on the sphere and the torus, 6 circles on the saddle | largest error $1.1 \times 10^{-9}$ | $\int K\, dA$ | $1 \times 10^{-6}$ |
+| Lengths and angle of two vectors after a loop on three surfaces | largest change $5.2 \times 10^{-10}$ | unchanged | $1 \times 10^{-8}$ |
+| Angle defect of 300 hyperbolic triangles against the area along the sides | largest difference $3.1 \times 10^{-15}$ | equal | $1 \times 10^{-8}$ |
+| That area against an integral in polar coordinates | largest difference $2.9 \times 10^{-10}$ | equal | $1 \times 10^{-8}$ |
+| Area of the triangle with the angles $\pi/2, \pi/3, \pi/7$ | error $9.7 \times 10^{-17}$ | $\pi/42$ | $1 \times 10^{-8}$ |
+
 ## Running
 
 ```sh
@@ -74,7 +95,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Geometry and topology: Parallel transport and holonomy, Hyperbolic geometry in the Poincaré disc, Knot invariants: the Alexander polynomial, Linking number of two curves, Brouwer fixed-point theorem.
+Geometry and topology: Knot invariants: the Alexander polynomial, Linking number of two curves, Brouwer fixed-point theorem.
 
 ## License
 

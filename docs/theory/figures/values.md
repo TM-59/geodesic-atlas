@@ -59,3 +59,11 @@ Central differences with step h = 1e-4 unless the row says otherwise.
 | euler | double torus, level 4 | V = 24318, E = 72960, F = 48640, V - E + F = -2 |
 | gauss-bonnet | torus mesh, 96 by 48 cells | sum of the defects -1.2e-12; largest difference from the integral 0.0004 |
 | gauss-bonnet | polar saddle, a = 2 | inside -0.433137, sides 1.584956, corners 5.131366, sum 6.283185315 (2 pi = 6.283185307) |
+| holonomy | sphere, circles of latitude, 10 loops | largest difference 2.7e-09 |
+| holonomy | torus, ellipses, 10 loops | largest difference 4.5e-10 |
+| holonomy | saddle, circles, 10 loops | largest difference 6.7e-10 |
+| hyperbolic | angles 50 deg | angle sum 2.617993878, area 0.523598776, sum of both - pi = 0.0e+00 |
+| hyperbolic | angles 30 deg | angle sum 1.570796327, area 1.570796327, sum of both - pi = 8.9e-16 |
+| hyperbolic | angles 10 deg | angle sum 0.523598776, area 2.617993878, sum of both - pi = 2.7e-15 |
+| hyperbolic | angles pi/2, pi/3, pi/7 | angle sum 3.066792829, area 0.074799825, sum of both - pi = 8.9e-16 |
+| hyperbolic | 150 random triangles | largest abs(angle sum + area - pi) 2.7e-15 |
