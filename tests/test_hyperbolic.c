@@ -47,7 +47,9 @@ static void random_triangle(DiscPoint p[3])
 }
 
 /* The side opposite the centre lies on the circle |z|^2 - 2 z.m + 1 = 0; the integral of 4 r dr /
- * (1 - r^2)^2 from 0 to it is 2 r^2 / (1 - r^2), summed over the angle by Simpson's rule. */
+ * (1 - r^2)^2 from 0 to it is 2 r^2 / (1 - r^2), summed over the angle by Simpson's rule. The sum
+ * peaks at the two ends when these corners are near the unit circle, so the angle runs like
+ * (1 - cos(pi s)) / 2, which puts more points there. */
 static double polar_area(const DiscPoint p[3])
 {
     enum { N = 4000 };
@@ -57,9 +59,9 @@ static double polar_area(const DiscPoint p[3])
     double mx = (sb * c.y - sc * b.y) / cross, my = (sc * b.x - sb * c.x) / cross;
     double from = atan2(b.y, b.x), angle = atan2(cross, b.x * c.x + b.y * c.y), sum = 0;
     for (int i = 0; i <= N; i++) {
-        double t = from + angle * i / N, q = mx * cos(t) + my * sin(t);
-        double r = 1 / (q + sqrt(q * q - 1));
-        sum += (i == 0 || i == N ? 1 : i % 2 ? 4 : 2) * 2 * r * r / (1 - r * r);
+        double w = pi() * i / N, t = from + angle * (1 - cos(w)) / 2;
+        double q = mx * cos(t) + my * sin(t), r = 1 / (q + sqrt(q * q - 1));
+        sum += (i % 2 ? 4 : 2) * 2 * r * r / (1 - r * r) * sin(w) * pi() / 2;
     }
     return fabs(sum * angle / N / 3);
 }
